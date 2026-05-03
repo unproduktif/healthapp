@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/card_bg"
+    android:padding="18dp"
+    android:layout_marginBottom="16dp">
+
+    <TextView
+        android:id="@+id/tvPenyakit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Diabetes"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary"/>
+
+    <TextView
+        android:id="@+id/tvRisiko"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Risiko Tinggi"
+        android:textStyle="bold"
+        android:textColor="#D32F2F"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/tvDeskripsi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Deskripsi penyakit"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="8dp"/>
+
+</LinearLayout>

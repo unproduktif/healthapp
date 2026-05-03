@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style
+        name="Base.Theme.Healthapp"
+        parent="Theme.AppCompat.Light.NoActionBar">
+
+        <item name="colorPrimary">#2C4F64</item>
+
+        <item name="colorAccent">#4E6E81</item>
+
+    </style>
+
+    <style
+        name="Theme.Healthapp"
+        parent="Base.Theme.Healthapp" />
+
+</resources>

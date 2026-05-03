@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    android:background="@color/bg_main">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+
+        android:orientation="vertical"
+
+        android:padding="24dp">
+
+        <!-- HEADER -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:orientation="horizontal"
+
+            android:gravity="center_vertical">
+
+            <!-- TITLE -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+
+                android:layout_weight="1"
+
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+
+                    android:text="Data Kesehatan"
+
+                    android:textSize="30sp"
+
+                    android:textStyle="bold"
+
+                    android:textColor="@color/primary"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+
+                    android:text="Kelola data kesehatan pengguna"
+
+                    android:textColor="@color/text_secondary"
+
+                    android:textSize="15sp"
+
+                    android:layout_marginTop="4dp"/>
+
+            </LinearLayout>
+
+            <!-- LOGOUT -->
+
+            <ImageView
+                android:id="@+id/ivLogout"
+
+                android:layout_width="34dp"
+
+                android:layout_height="34dp"
+
+                android:src="@android:drawable/ic_lock_power_off"
+
+                android:padding="4dp"/>
+
+        </LinearLayout>
+
+        <!-- SPACING -->
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="20dp"/>
+
+        <!-- RECYCLERVIEW -->
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerHealth"
+
+            android:layout_width="match_parent"
+
+            android:layout_height="match_parent"
+
+            android:clipToPadding="false"
+
+            android:paddingBottom="90dp"/>
+
+    </LinearLayout>
+
+    <!-- FLOATING BUTTON -->
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabTambah"
+
+        android:layout_width="wrap_content"
+
+        android:layout_height="wrap_content"
+
+        android:layout_alignParentBottom="true"
+
+        android:layout_alignParentEnd="true"
+
+        android:layout_margin="24dp"
+
+        android:contentDescription="Tambah"
+
+        android:src="@android:drawable/ic_input_add"
+
+        app:backgroundTint="@color/primary"
+
+        app:tint="@android:color/white"/>
+
+</RelativeLayout>
