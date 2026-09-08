@@ -1,91 +1,61 @@
-# Tugas 4 Pemrograman Bergerak - Aplikasi HEALZY
+# HealthApp
 
-Aplikasi Android sederhana berbasis Kotlin yang mengimplementasikan penggunaan **SQLite Database**, **RecyclerView**, **Multi User Authentication**, dan desain antarmuka modern berbasis XML.
+A simple native Android application for tracking personal health records. Users register and log in with an email/password account, then record and browse entries describing a condition (disease/complaint), a description, and a risk level. Each user only sees their own health entries. The project was built as an assignment ("Tugas 4 - Pemrograman Bergerak") and is written entirely in Kotlin using local SQLite storage — there is no backend or network layer.
 
-Aplikasi ini digunakan untuk mencatat data kesehatan pengguna seperti penyakit, deskripsi, dan tingkat risiko kesehatan.
+## Features
 
-## Fitur Aplikasi
+- **Register** — create an account with name, email, and password (`RegisterActivity`), stored in a local SQLite `users` table.
+- **Login** — authenticate with email and password (`LoginActivity`); the logged-in user id is kept in `SharedPreferences`.
+- **Add health record** — `InputHealthActivity` lets a user enter a condition name, description, and pick a risk level (Low / Medium / High) from a spinner.
+- **View health records** — `HealthListActivity` shows the current user's records in a `RecyclerView` (via `HealthAdapter`), scoped to that user's id only.
+- **Logout** — clears the stored session and returns to the login screen.
 
-- **Registrasi Akun:**  
-  Pengguna dapat membuat akun baru menggunakan nama, email, dan password yang disimpan pada database SQLite.
-
-- **Login User:**  
-  Pengguna dapat login menggunakan akun yang telah terdaftar sebelumnya.
-
-- **Input Data Kesehatan:**  
-  Pengguna dapat menambahkan data kesehatan berupa:
-  - Nama penyakit
-  - Deskripsi penyakit
-  - Tingkat risiko
-
-- **Penyimpanan SQLite:**  
-  Data pengguna dan data kesehatan disimpan menggunakan SQLite (`SQLiteOpenHelper`).
-
-- **RecyclerView:**  
-  Menampilkan daftar data kesehatan pengguna secara dinamis menggunakan RecyclerView.
-
-- **Multi User:**  
-  Setiap pengguna hanya dapat melihat data kesehatannya masing-masing.
-
-- **Logout:**  
-  Pengguna dapat keluar dari aplikasi menggunakan fitur logout.
-
-## Teknologi yang Digunakan
+## Tech Stack
 
 - Kotlin
-- Android Studio
-- SQLite Database
-- RecyclerView
-- XML Layout
-- SharedPreferences
+- Android SDK (`minSdk` 24, `targetSdk`/`compileSdk` 36)
+- AndroidX (AppCompat, Activity, ConstraintLayout, Material Components)
+- `SQLiteOpenHelper` for local persistence (`health.db`, with `users` and `health_data` tables)
+- Android `SharedPreferences` for session state
+- Gradle (Kotlin DSL) build via the Gradle wrapper
 
-## Struktur Database
+## Getting Started
 
-### Tabel Users
+### Prerequisites
 
-| Kolom | Tipe |
-|---|---|
-| user_id | INTEGER |
-| nama | TEXT |
-| email | TEXT |
-| password | TEXT |
+- Android Studio (recent version, e.g. Narwhal/Ladybug or newer)
+- Android SDK with API level 36 installed (project `compileSdk`/`targetSdk` = 36, `minSdk` = 24)
+- An Android emulator or a physical device running Android 7.0 (API 24) or later
 
-### Tabel Health Data
+### Installation
 
-| Kolom | Tipe |
-|---|---|
-| id | INTEGER |
-| health_user_id | INTEGER |
-| penyakit | TEXT |
-| deskripsi | TEXT |
-| risiko | TEXT |
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/unproduktif/healthapp.git
+   ```
+2. Open the project folder in Android Studio and let Gradle sync (or run `./gradlew build` from the command line).
 
-## 📸 Screenshot Hasil Aplikasi
+## Usage
 
-| Login | Register |
-| :---: | :---: |
-| <img src="screenshot/login.png" width="300"> | <img src="screenshot/register.png" width="300"> |
+1. Run the app on an emulator or device (Android Studio's Run button, or `./gradlew installDebug`).
+2. On first launch you land on the Login screen — tap the register link to create an account.
+3. After registering, log in with the same email/password.
+4. Use the floating action button on the list screen to add a new health entry (condition, description, risk level).
+5. Added entries appear in the list, scoped to the logged-in user. Use the logout icon to end the session.
 
-| Input Data | List Data |
-| :---: | :---: |
-| <img src="screenshot/input.png" width="300"> | <img src="screenshot/list.png" width="300"> |
+## Project Structure
 
-## Struktur Project
-
-```plaintext
-com.example.healthapp
-│
-├── adapter
-│   └── HealthAdapter.kt
-│
-├── data
-│   ├── DatabaseHelper.kt
-│   └── HealthEntity.kt
-│
-├── ui
-│   ├── LoginActivity.kt
-│   ├── RegisterActivity.kt
-│   ├── InputHealthActivity.kt
-│   └── HealthListActivity.kt
-│
-└── MainActivity.kt
+```
+app/src/main/java/com/example/healthapp/
+├── MainActivity.kt          # Entry point, redirects to LoginActivity
+├── adapter/
+│   └── HealthAdapter.kt     # RecyclerView adapter for health entries
+├── data/
+│   ├── DatabaseHelper.kt    # SQLiteOpenHelper: users & health_data tables
+│   └── HealthEntity.kt      # Data model for a health record
+└── ui/
+    ├── LoginActivity.kt
+    ├── RegisterActivity.kt
+    ├── HealthListActivity.kt
+    └── InputHealthActivity.kt
+```
